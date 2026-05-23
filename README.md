@@ -211,12 +211,11 @@ services:
       KC_DB_PASSWORD: ${POSTGRES_PASSWORD}
       KEYCLOAK_ADMIN: ${KC_ADMIN}
       KEYCLOAK_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD}
-      KC_HOSTNAME: ${KC_HOSTNAME}
       KC_HOSTNAME_STRICT: "false"
       KC_HOSTNAME_STRICT_HTTPS: "false"
       KC_HTTP_ENABLED: "true"
-      KC_PROXY_HEADERS: ""
-      KC_HTTP_RELATIVE_PATH: "/"
+      KC_PROXY: none
+      KC_SPI_COOKIE_SAME_SITE: Lax
       KC_LOG_LEVEL: INFO
     ports:
       - "8080:8080"
@@ -225,7 +224,7 @@ services:
         condition: service_healthy
     networks:
       - keycloak_net
-    command: start
+    command: start --hostname-debug=true
 
 volumes:
   postgres_data:
@@ -429,6 +428,26 @@ server {
         proxy_set_header X-Forwarded-Proto https;
     }
 }
+```
+
+## Fix: Nonaktifkan HTTPS Requirement via CLI
+
+```bash
+# Masuk ke container keycloak
+docker exec -it kc_keycloak bash
+
+# Jalankan perintah ini di dalam container
+/opt/keycloak/bin/kcadm.sh config credentials \
+  --server http://localhost:8080 \
+  --realm master \
+  --user admin \
+  --password Admin@1234
+
+# Nonaktifkan HTTPS requirement untuk realm master
+/opt/keycloak/bin/kcadm.sh update realms/master \
+  -s sslRequired=NONE
+
+exit
 ```
 
 Update `.env`:
