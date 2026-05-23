@@ -1,0 +1,31 @@
+# Organizational Units
+dn: ou=users,dc=example,dc=com
+objectClass: organizationalUnit
+ou: users
+
+dn: ou=groups,dc=example,dc=com
+objectClass: organizationalUnit
+ou: groups
+
+# Group
+dn: cn=developers,ou=groups,dc=example,dc=com
+objectClass: groupOfNames
+cn: developers
+member: uid=john,ou=users,dc=example,dc=com
+
+# User: John
+dn: uid=john,ou=users,dc=example,dc=com
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: john
+sn: Doe
+givenName: John
+cn: John Doe
+displayName: John Doe
+uidNumber: 10001
+gidNumber: 10001
+userPassword: {SSHA}password_hashed
+loginShell: /bin/bash
+homeDirectory: /home/john
+mail: john@example.com
